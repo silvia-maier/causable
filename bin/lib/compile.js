@@ -4,7 +4,7 @@ const {Liquid} = require('liquidjs')
 const grayMatter = require('gray-matter')
 const {execSync} = require('child_process')
 
-const assetVersion = 5
+const assetVersion = 6
 const rootFolder = `${process.cwd()}/src`
 const distFolder = `${process.cwd()}/dist`
 const baseUrl = 'https://causable.ch'
