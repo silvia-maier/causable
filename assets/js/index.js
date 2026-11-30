@@ -54,17 +54,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   })
 
-  // Contact form
-  const contactSections = document.querySelectorAll('.js-contact')
-  // register click handler for all
-  contactSections.forEach(contactSection => {
-    const contactBtn = contactSection.querySelector('.js-contact-btn')
-    contactBtn.addEventListener('click', () => {
-      const contactForm = contactSection.querySelector('.js-contact-form')
-      contactForm.classList.toggle('hidden')
-    })
-  })
-
   // Shrinking Header
   // ----------------
   const header = document.querySelector('header')
@@ -82,16 +71,39 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Contact
   // -------
-  const elem = document.querySelector('.eml')
-  const name = elem.getAttribute('data-x')
-  const host = elem.getAttribute('data-y')
-  const mail = `${name}@${host}`
+  // Every `.eml` placeholder becomes a visible email link. The footer has one
+  // on every page; its address is also used for the calls to action below.
+  const emls = document.querySelectorAll('.eml')
+  const mail = `${emls[0].getAttribute('data-x')}@${emls[0].getAttribute('data-y')}`
 
-  const link = document.createElement('a')
-  link.setAttribute('href', `mailto:${mail}`)
-  link.textContent = mail
+  emls.forEach(elem => {
+    const addr = `${elem.getAttribute('data-x')}@${elem.getAttribute('data-y')}`
+    const link = document.createElement('a')
+    link.setAttribute('href', `mailto:${addr}`)
+    link.textContent = addr
+    if (!elem.closest('footer')) link.className = 'underline'
+    elem.parentElement.replaceChild(link, elem)
+  })
 
-  elem.parentElement.replaceChild(link, elem)
+  // Contact calls to action
+  // -----------------------
+  // Turn every `.js-contact-btn` box and inline `.js-mail` element into an
+  // email link. The address is assembled here (not in the markup) to keep it
+  // away from harvesters. The subject comes from `data-subject`, or else from
+  // the page title.
+  const topic = document.title.replace(/^Causable( Training)?(\s*-\s*)?/, '').trim()
+  const prefix = document.documentElement.lang === 'de' ? 'Anfrage' : 'Enquiry'
+  const defaultSubject = topic ? `${prefix}: ${topic}` : prefix
+
+  document.querySelectorAll('.js-contact-btn, .js-mail').forEach(el => {
+    const subject = el.getAttribute('data-subject') || defaultSubject
+    const a = document.createElement('a')
+    a.className = el.className
+    if (el.tagName === 'DIV') a.style.display = 'block'
+    a.setAttribute('href', `mailto:${mail}?subject=${encodeURIComponent(subject)}`)
+    while (el.firstChild) a.appendChild(el.firstChild)
+    el.parentElement.replaceChild(a, el)
+  })
 })
 
 
