@@ -24,7 +24,11 @@
       <div>
         <h3 class="text-l mb-4"></h3>
         <ul class="space-y-2 text-slate-400">
-          <li><a href="#"></a></li>
+          {% if page.lang == 'de' -%}
+          <li><a class="hover:underline" href="/datenschutz.html">Datenschutz</a></li>
+          {%- else -%}
+          <li><a class="hover:underline" href="/en/privacy-policy.html">Privacy policy</a></li>
+          {%- endif %}
         </ul>
       </div>
       <div>
