@@ -94,6 +94,11 @@
   <div>
     <p class="pt-10 pb-2 text-xs text-gray-600">
       Your data will be used only to contact you. Nothing else.
+      {% if page.lang == 'de' -%}
+      <a class="underline" href="/datenschutz.html">Datenschutz</a>
+      {%- else -%}
+      <a class="underline" href="/en/privacy-policy.html">Privacy policy</a>
+      {%- endif %}
     </p>
   </div>
 </form>
